@@ -1,0 +1,26 @@
+zizmor (FULL_VERSION) stable; urgency=low
+
+  ## 1.33.1
+
+  - Fixed a bug where zizmor would fail to audit inputs containing a
+    `services:` clause whose body is an expression (#2579).
+
+  ## 1.33.0
+
+  - New audit: dangerous-checkout detects dangerous Git checkout patterns,
+    starting with actions/checkout (#2532).
+  - The impostor-commit and ref-confusion audits are aware of workflow
+    lockfiles (#2534, #2536).
+  - dependabot-cooldown supports the semver-{major,minor,patch}-days
+    cooldown settings, and `apm` is a recognised package-ecosystem (#2544).
+  - Several crash fixes for unusual YAML inputs, workflow lockfiles and
+    pre-commit inputs (#2522, #2527, #2543, #2553).
+
+  ## 1.32.0
+
+  - Experimental support for GitHub Actions workflow lockfiles (#2463).
+  - Input collection is root-aware: `zizmor .` only collects inputs that
+    GitHub Actions would actually use (#2454).
+
+  Older entries have been trimmed. The complete upstream release notes live
+  at https://docs.zizmor.sh/release-notes/

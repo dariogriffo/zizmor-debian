@@ -1,0 +1,19 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+zizmor-*-unknown-linux-gnu/
+zizmor-*-unknown-linux-gnu.tar.gz
+/completions/
+/usr/
+/DEBIAN/
+/t/
+.zizmor_release_name
+
+.idea/*
+.DS_Store

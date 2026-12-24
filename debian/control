@@ -1,0 +1,29 @@
+Source: zizmor
+Section: devel
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://docs.zizmor.sh/
+Rules-Requires-Root: no
+
+Package: zizmor
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, ${zizmor:Depends}, libgcc-s1
+Recommends: ca-certificates
+Description: static analysis for GitHub Actions workflows
+ zizmor finds security problems in GitHub Actions workflows, composite
+ actions, Dependabot configuration and pre-commit configuration: template
+ injection, dangerous triggers such as pull_request_target, credential
+ persistence, unpinned or impostor action references, excessive
+ permissions, cache poisoning and more. It reports findings as
+ cargo-style diagnostics, JSON, SARIF or GitHub annotations, can fix some
+ of them automatically (--fix), and runs as a language server (--lsp).
+ .
+ Without a GitHub token zizmor runs offline and never touches the
+ network. If GH_TOKEN, GITHUB_TOKEN or ZIZMOR_GITHUB_TOKEN is set (or
+ --gh-token is given), it also runs online audits that query the GitHub
+ API and can audit remote user/repo slugs; pass --offline (or set
+ ZIZMOR_OFFLINE=true) to keep it offline anyway. zizmor collects no
+ telemetry and never upgrades itself: updates come through apt. Bash, zsh
+ and fish completions are included.
